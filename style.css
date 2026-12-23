@@ -499,7 +499,6 @@ html:has(.vb-dialog[open]){overflow:hidden}
 .vb-done span{color:var(--mute);display:block;font-size:16px}
 .vb-done button{font:inherit;font-size:16px;font-weight:600;color:var(--olive);background:none;border:0;text-decoration:underline;text-underline-offset:4px;cursor:pointer;min-height:44px;padding:0}
 .vb-cal{margin-top:14px}
-.vb p.vb-hint{font-size:17px;margin:0 0 6px}
 .vb-frame{position:relative;height:760px}
 .vb-frame p{position:absolute;inset:0;display:grid;place-items:center;margin:0;color:var(--mute)}
 .vb-frame iframe{position:relative;width:100%;height:100%;border:0;display:block}
@@ -509,11 +508,17 @@ html:has(.vb-dialog[open]){overflow:hidden}
 .vb-head button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 [data-buchung]{background:#fff;border:1px solid var(--line);margin-top:36px;scroll-margin-top:120px}
 body:has([data-buchung]) .mbook{display:none}
+.vb-dialog .vb-simple{padding:16px 20px 0}
+.vb-dialog .vb-simple .vb-frame{height:calc(100dvh - 146px);max-height:860px}
+[data-buchung].vb-simple{padding:20px 12px 0}
+[data-buchung].vb-simple .vb-frame{height:900px}
 @media (max-width:820px){
+.vb-dialog .vb-simple{padding:8px 4px 0}
+.vb-dialog .vb-simple .vb-frame{height:calc(100dvh - 72px);max-height:none}
+[data-buchung].vb-simple{padding:12px 0 0;margin-left:-12px;margin-right:-12px}
 .vb-dialog{width:100vw;height:100dvh;max-height:none;margin:0}
 .vb-head{padding:8px 16px}
 .vb-steps{padding:20px 16px}
 .vb-step{padding-left:0}.vb-step h3{padding-left:48px}.vb-step:not(:last-child)::before{display:none}
 .vb-opt{padding:14px}
-.vb-cal{margin-left:-12px;margin-right:-12px}.vb p.vb-small,.vb p.vb-hint{padding:0 12px}
-}
+.vb-cal{margin-left:-12px;margin-right:-12px}.vb p.vb-small,}

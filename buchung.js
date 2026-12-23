@@ -1,8 +1,11 @@
 /* Buchungsfenster viva curanatura. Behandlungen, Texte und Preise hier und in HealthAdvisor gleich halten. */
 (() => {
-  const BASE = 'https://app.healthadvisor.ch/bookings/d286478f6e2541789350f9fba63adbac?linkId=';
-  /* HealthAdvisor zeigt die gewählte Behandlung nochmals an. Auf false setzen, sobald der Support die Vorauswahl eingeschaltet hat (disablePreSelection: false). */
-  const TAP_AGAIN = true;
+  const BOOK = 'https://app.healthadvisor.ch/bookings/d286478f6e2541789350f9fba63adbac';
+  const BASE = BOOK + '?linkId=';
+  /* false: Das Fenster zeigt direkt die Behandlungsliste von HealthAdvisor.
+     true: Das Fenster zeigt die eigene Liste mit Schritten. Erst einschalten, wenn der HealthAdvisor-Support
+     die Vorauswahl aktiviert hat (disablePreSelection: false), sonst muss man die Behandlung zweimal antippen. */
+  const EIGENE_LISTE = false;
   const GROUPS = [
     ['Kennenlernen', [
       ['erst', 'Kostenloses Erstgespräch', 'Telefonisch und unverbindlich.', '15 Min.', 'kostenlos', '1bbb8d97-b536-4949-8612-8e64f0cb0201'],
@@ -28,10 +31,22 @@
 <div class="vb-list">${list}</div>
 <div class="vb-done" hidden><div><b></b><span></span></div><button type="button">Ändern</button></div></li>
 <li class="vb-step vb-off"><span class="vb-num" aria-hidden="true">2</span><h3 tabindex="-1">Wähle Datum und Uhrzeit</h3>
-<div class="vb-cal" hidden>${TAP_AGAIN ? '<p class="vb-hint">Tippe deine Behandlung hier nochmals an, dann siehst du die freien Tage.</p>' : ''}<div class="vb-frame"><p>Der Kalender wird geladen.</p></div>
+<div class="vb-cal" hidden><div class="vb-frame"><p>Der Kalender wird geladen.</p></div>
 <p class="vb-small">Kalender und Formular laufen über HealthAdvisor, diese Website speichert keine Angaben davon. Kalender nicht sichtbar? <a target="_blank" rel="noopener">In neuem Fenster öffnen</a></p></div></li></ol>`;
 
+  function mountSimple(root) {
+    root.classList.add('vb', 'vb-simple');
+    root.innerHTML = '<div class="vb-frame"><p>Der Kalender wird geladen.</p></div>';
+    const frame = document.createElement('iframe');
+    frame.title = 'Online-Terminbuchung über HealthAdvisor';
+    frame.src = BOOK;
+    frame.addEventListener('load', () => { root.querySelector('p').hidden = true; });
+    root.firstElementChild.append(frame);
+    return () => {};
+  }
+
   function mount(root) {
+    if (!EIGENE_LISTE) return mountSimple(root);
     root.classList.add('vb');
     root.innerHTML = markup;
     const q = s => root.querySelector(s);
