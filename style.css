@@ -523,3 +523,6 @@ body:has([data-buchung]) .mbook{display:none}
 .vb-step{padding-left:0}.vb-step h3{padding-left:48px}.vb-step:not(:last-child)::before{display:none}
 .vb-opt{padding:14px}
 .vb-cal{margin-left:-12px;margin-right:-12px}.vb p.vb-small,}
+/* Porträt Startseite: mittig, etwas weniger hoch (23.12.) */
+.me .wrap>img{aspect-ratio:33/40;object-position:50% 0}
+@media (max-width:820px){.me .wrap>img{aspect-ratio:33/40;max-width:420px;margin:0 auto}}
