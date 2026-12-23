@@ -4,9 +4,9 @@
   const BASE = BOOK + '?linkId=';
   /* true: eigene Liste mit Schritten. false: direkt die Behandlungsliste von HealthAdvisor. */
   const EIGENE_LISTE = true;
-  /* HealthAdvisor zeigt die gewählte Behandlung nochmals zum Antippen, darum «Bestätige». Sobald der HealthAdvisor-Support
+  /* HealthAdvisor zeigt die gewählte Behandlung nochmals zum Antippen, darum «Klicke auf deine Behandlung». Sobald der HealthAdvisor-Support
      die Vorauswahl aktiviert hat (disablePreSelection: false), genügt hier «Wähle Datum und Uhrzeit». */
-  const TITEL_ZWEI = 'Bestätige deine Behandlung und wähle danach Datum und Uhrzeit';
+  const TITEL_ZWEI = 'Klicke auf deine Behandlung und wähle danach Datum und Uhrzeit';
   const GROUPS = [
     ['Kennenlernen', [
       ['erst', 'Kostenloses Erstgespräch', 'Telefonisch und unverbindlich.', '15 Min.', 'kostenlos', '1bbb8d97-b536-4949-8612-8e64f0cb0201'],
